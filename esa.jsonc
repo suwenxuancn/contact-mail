@@ -1,0 +1,5 @@
+{
+  "name": "contact-mail",
+  "entry": "./src/index.js",
+  "installCommand": "npm install"
+}
