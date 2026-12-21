@@ -1,10 +1,24 @@
 export default {
   async fetch(request, context, env) {
+    // 兼容不同版本：运行时对象可能在第 2 或第 3 个参数
+    const E = (env && (env.Assets || env.RESEND_API_KEY))
+      ? env
+      : (context && (context.Assets || context.RESEND_API_KEY) ? context : {});
+
     const cors = {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type',
     };
+
+    // 非留言接口一律交给静态资源（首页 index.html、CSS、图片等）
+    const url = new URL(request.url);
+    if (url.pathname !== '/api/contact') {
+      if (E.Assets && typeof E.Assets.fetch === 'function') {
+        return E.Assets.fetch(request);
+      }
+      return new Response('Static assets not configured', { status: 500 });
+    }
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { headers: cors });
@@ -13,7 +27,7 @@ export default {
       return json({ ok: false, msg: 'Method Not Allowed' }, 405, cors);
     }
 
-    const key = env.RESEND_API_KEY;
+    const key = E.RESEND_API_KEY;
     if (!key) {
       return json({ ok: false, msg: '未配置 RESEND_API_KEY' }, 500, cors);
     }
