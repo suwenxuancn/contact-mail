@@ -1,72 +1,84 @@
-import nodemailer from 'nodemailer';
+export default {
+  async fetch(request, context, env) {
+    const cors = {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+    };
 
-function readBody(req) {
-  return new Promise((resolve) => {
-    const done = (v) => resolve(v || {});
-    if (req.body && typeof req.body === 'object') return done(req.body);
-    if (typeof req.body === 'string') {
-      try { return done(JSON.parse(req.body)); }
-      catch (e) { return done(Object.fromEntries(new URLSearchParams(req.body))); }
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { headers: cors });
     }
-    if (typeof req.on === 'function') {
-      let raw = '';
-      req.on('data', (c) => { raw += c; });
-      req.on('end', () => {
-        try { done(raw ? JSON.parse(raw) : {}); }
-        catch (e) { done(Object.fromEntries(new URLSearchParams(raw))); }
+    if (request.method !== 'POST') {
+      return json({ ok: false, msg: 'Method Not Allowed' }, 405, cors);
+    }
+
+    const key = env.RESEND_API_KEY;
+    if (!key) {
+      return json({ ok: false, msg: '未配置 RESEND_API_KEY' }, 500, cors);
+    }
+
+    let d = {};
+    try {
+      const ct = request.headers.get('content-type') || '';
+      if (ct.includes('application/json')) {
+        d = await request.json();
+      } else {
+        d = Object.fromEntries(new URLSearchParams(await request.text()));
+      }
+    } catch (e) {
+      return json({ ok: false, msg: '请求内容解析失败' }, 400, cors);
+    }
+
+    const name = String(d.name || '').trim();
+    const topic = String(d.topic || '').trim();
+    const phone = String(d.phone || '').trim();
+    const email = String(d.email || '').trim();
+    const message = String(d.message || '').trim();
+
+    if (!name || !message) {
+      return json({ ok: false, msg: '缺少称呼或正文' }, 400, cors);
+    }
+
+    const text = [
+      '官网留言表单新提交',
+      `称呼：${name}`,
+      `咨询事项：${topic || '未填'}`,
+      `手机：${phone || '未填'}`,
+      `邮箱：${email || '未填'}`,
+      '正文：',
+      message,
+      `时间：${new Date().toISOString().replace('T', ' ').slice(0, 19)} UTC`,
+    ].join('\n');
+
+    try {
+      const resp = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${key}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: '官网留言 <notify@notify.yuzeinfo.com>',
+          to: ['suwenxuan@yuzeinfo.com'],
+          subject: `【官网留言】${name} · ${topic || '咨询'}`,
+          text,
+        }),
       });
-    } else { done({}); }
+      const result = await resp.json();
+      if (!resp.ok) {
+        return json({ ok: false, msg: result.message || 'Resend 拒绝发送' }, 502, cors);
+      }
+      return json({ ok: true }, 200, cors);
+    } catch (err) {
+      return json({ ok: false, msg: String(err) }, 502, cors);
+    }
+  },
+};
+
+function json(obj, status, headers) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', ...headers },
   });
 }
-
-export default async (req, res) => {
-  if (req.method && req.method !== 'POST') {
-    return res.send('Method Not Allowed');
-  }
-
-  const d = await readBody(req);
-  const name = d.name || '';
-  const topic = d.topic || '';
-  const phone = d.phone || '';
-  const email = d.email || '';
-  const message = d.message || '';
-
-  if (!name || !message) {
-    return res.send(JSON.stringify({ ok: false, msg: '缺少称呼或正文' }));
-  }
-
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-  const to = process.env.MAIL_TO || user;
-
-  const transporter = nodemailer.createTransport({
-    host: 'smtp.exmail.qq.com',
-    port: 465,
-    secure: true,
-    auth: { user, pass },
-  });
-
-  const text = [
-    '官网留言表单新提交',
-    `称呼：${name}`,
-    `咨询事项：${topic}`,
-    `手机：${phone || '未填'}`,
-    `邮箱：${email || '未填'}`,
-    '正文：',
-    message,
-    `时间：${new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })}`,
-  ].join('\n');
-
-  try {
-    await transporter.sendMail({
-      from: user,
-      to,
-      subject: `【官网留言】${name} · ${topic || '咨询'}`,
-      text,
-      replyTo: email || undefined,
-    });
-    return res.send(JSON.stringify({ ok: true }));
-  } catch (err) {
-    return res.send(JSON.stringify({ ok: false, msg: String(err) }));
-  }
-};
