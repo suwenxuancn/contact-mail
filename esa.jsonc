@@ -1,5 +1,8 @@
 {
   "name": "contact-mail",
   "entry": "./src/index.js",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "assets": {
+    "directory": "./public"
+  }
 }
