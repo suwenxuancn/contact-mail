@@ -152,6 +152,7 @@ h2.sec{font-family:var(--serif);font-size:clamp(30px,3.8vw,46px);line-height:1.4
 .card h3{font-family:var(--serif);font-size:21px;font-weight:600;margin-bottom:7px}
 .card .slogan{font-size:13px;color:var(--metal);margin-bottom:16px;letter-spacing:.03em}
 .card p{font-size:13.5px;color:var(--body);text-align:justify;text-align-last:left;text-justify:inter-ideograph}
+  .card p b{font-weight:600;color:var(--ink)}
 .card .tags{margin-top:auto;padding-top:24px}
 .card .subhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 12px;font-size:13.5px;font-weight:600;color:var(--metal);letter-spacing:.04em}
 .card .subhead::before{content:"";width:14px;height:1px;background:var(--metal);flex:none}
@@ -420,7 +421,7 @@ header:not(.scrolled) .nav-cta:hover{background:rgba(217,196,155,.1)!important;c
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Architecture / 技术栈分层</span>
-      <h2 class="sec">三层技术栈，<span class="gold">一套数据闭环</span></h2>
+      <h2 class="sec">三层技术栈 · <span class="gold">一套数据闭环</span></h2>
       <p class="sec-sub">不是把若干工具拼在一起，而是把边界、编排与留痕压进同一套可审计的运行时。<br>层与层之间通过本地消息队列与统一数据模型通信，任一模块可独立部署、独立回滚。</p>
     </div>
     <div class="arch-grid">
@@ -460,47 +461,47 @@ header:not(.scrolled) .nav-cta:hover{background:rgba(217,196,155,.1)!important;c
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Modules / 全链路能力矩阵</span>
-      <h2 class="sec">十二个模块，<span class="gold">覆盖从信号到申报</span></h2>
+      <h2 class="sec">十二个模块 · <span class="gold">覆盖从信号到申报</span></h2>
       <p class="sec-sub">按业务时序拆为五个阶段。<br>每个模块交付时包含镜像、编排文件、接口集合与部署手册，可在隔离环境完整复现。</p>
     </div>
 
     <div class="phase">
       <div class="phase-head reveal"><span class="phase-no">PHASE 01</span><span class="phase-name">上架前 · 情报与内容</span><span class="phase-en">Pre-Listing Intelligence</span><span class="phase-desc">先算清、再生成、后上架</span></div>
       <div class="cards">
-        <article class="card reveal" style="--d:0ms"><div class="card-top"><span class="idx">MODULE 01</span><span class="mark">◇</span></div><h3>选品与竞品情报</h3><div class="slogan">把市场噪声压缩成可执行的信号</div><p>采集框架对目标平台的竞品价格带、评论文本与关键词热度做结构化处理，经聚类与情感分析输出趋势判断；同步执行商标、外观专利与认证要求（CE / FCC / CPC / UN38.3）的预判排查，上架前拦截侵权与合规风险。原始页面与解析结果统一落入本地数据层。</p><div class="tags"><span class="tag">评论聚类</span><span class="tag">情感分析</span><span class="tag">侵权预判</span></div></article>
-        <article class="card reveal" style="--d:90ms"><div class="card-top"><span class="idx">MODULE 02</span><span class="mark">◈</span></div><h3>素材与内容工厂</h3><div class="slogan">一次 SKU 输入，多市场内容并行生成</div><p>基于竞品情报的结构化输入，并行产出主图、场景图、五点描述、A+ 页面文案与短视频脚本，支持多语种与平台差异化模板。生成所需的输入字段按最小必要原则裁剪，产出结果连同来源标记、参数记录回写本地库；设置人工终审环节，避免生成内容的版权与规格误差直接进入上架流程。</p><div class="tags"><span class="tag">多模态生成</span><span class="tag">模板适配</span><span class="tag">人工终审</span></div></article>
+        <article class="card reveal" style="--d:0ms"><div class="card-top"><span class="idx">MODULE 01</span><span class="mark">◇</span></div><h3>选品与竞品情报</h3><div class="slogan">把市场噪声压缩成可执行的信号</div><p>采集框架对目标平台的竞品价格带、评论文本与关键词热度做结构化处理，经聚类与情感分析输出趋势判断；AI 抓取社媒与平台热点，生成<b>热门关键词</b>集合，作为后续文案与媒体宣传素材的<b>生成指引</b>。本模块只输出信号与选词，内容生成交由下游模块承接。同步执行商标、外观专利与认证要求（CE / FCC / CPC / UN38.3）的预判排查，上架前拦截<b>侵权与合规风险</b>。原始页面与解析结果统一落入<b>本地数据层</b>。</p><div class="tags"><span class="tag">评论聚类</span><span class="tag">情感分析</span><span class="tag">侵权预判</span></div></article>
+        <article class="card reveal" style="--d:90ms"><div class="card-top"><span class="idx">MODULE 02</span><span class="mark">◈</span></div><h3>素材与内容工厂</h3><div class="slogan">一次 SKU 输入，多市场内容并行生成</div><p><b>AI 大模型</b>读取各平台的图片尺寸、文案长度、类目规范与禁用词要求，自动产出主图、场景图、五点描述、A+ 页面文案与短视频脚本，并完成<b>多语言翻译</b>与本地化改写；基于竞品情报的结构化输入，<b>一次 SKU 并行生成</b>多市场内容。生成所需的输入字段按最小必要原则裁剪，产出结果连同来源标记、参数记录回写本地库；设置<b>人工终审</b>环节，避免生成内容的版权与规格误差直接进入上架流程。</p><div class="tags"><span class="tag">多模态生成</span><span class="tag">模板适配</span><span class="tag">人工终审</span></div></article>
       </div>
     </div>
 
     <div class="phase">
       <div class="phase-head reveal"><span class="phase-no">PHASE 02</span><span class="phase-name">上架中 · 定价与渠道分发</span><span class="phase-en">Omnichannel Distribution</span><span class="phase-desc">利润约束先行，映射一致分发</span></div>
       <div class="cards">
-        <article class="card reveal" style="--d:0ms"><div class="card-top"><span class="idx">MODULE 03</span><span class="mark">∑</span></div><h3>SKU 利润测算</h3><div class="slogan">在点击上架之前，先算清最后一分钱</div><p>将头程运费、平台佣金、FBA 履约费、广告 ACOS、退货率、VAT / Sales Tax、汇损与资金占用成本纳入统一成本模型，逐 SKU 输出保本价、目标毛利区间与建议售价，让定价在商品进入渠道之前就带上完整的成本口径。</p><p>各渠道费率、目的国税率与汇率按版本参数化维护，支持按地区与时间窗做敏感性测算和毛利回溯；模型输入与版本全程留痕，可复算、可审计。成本口径与售价建议一并回写商品主数据，供上架环节直接引用；测算结果同时作为后续补货与经营分析的共享约束，避免"卖得越多亏得越多"。</p><div class="tags"><span class="tag">成本模型</span><span class="tag">汇率因子</span><span class="tag">敏感性测算</span><span class="tag">保本价</span></div></article>
-        <article class="card reveal" style="--d:90ms"><div class="card-top"><span class="idx">MODULE 04</span><span class="mark">⇄</span></div><h3>多平台上架</h3><div class="slogan">一次结构化映射，三类渠道一致性分发</div><p>通过 Amazon SP-API、Shopify Admin API、WooCommerce、Walmart 与 TikTok Shop 接口实现批量铺货；内置类目映射、变体展开、字段校验、防重复与失败重试。三类渠道共用同一份商品主数据与同一套映射规则，操作日志与接口响应本地留痕。</p><div class="chan-row"><span class="chan"><b>亚马逊</b><i>SEARCH-DRIVEN</i></span><span class="chan"><b>独立站</b><i>OWNED CHANNEL</i></span><span class="chan"><b>TikTok Shop</b><i>DISCOVERY</i></span></div><p>三类渠道分别承接搜索需求、自有阵地与内容种草；内容渠道的流量波动由履约模块的补货预警承接，素材脚本按平台规范直接对接。</p><div class="tags"><span class="tag">SP-API</span><span class="tag">Shopify Admin API</span><span class="tag">TikTok Shop</span></div></article>
+        <article class="card reveal" style="--d:0ms"><div class="card-top"><span class="idx">MODULE 03</span><span class="mark">∑</span></div><h3>SKU 利润测算</h3><div class="slogan">在点击上架之前，先算清最后一分钱</div><p>将头程运费、平台佣金、FBA 履约费、广告 ACOS、退货率、VAT / Sales Tax、汇损与资金占用成本纳入<b>统一成本模型</b>，逐 SKU 输出<b>保本价</b>、目标毛利区间与建议售价，让定价在商品进入渠道之前就带上完整的成本口径。</p><p>各渠道费率、目的国税率与汇率按版本参数化维护，支持按地区与时间窗做<b>敏感性测算</b>和毛利回溯；模型输入与版本全程留痕，可复算、可审计。成本口径与售价建议一并回写<b>商品主数据</b>，供上架环节直接引用；测算结果同时作为后续补货与经营分析的共享约束，避免"卖得越多亏得越多"。</p><div class="tags"><span class="tag">成本模型</span><span class="tag">汇率因子</span><span class="tag">敏感性测算</span><span class="tag">保本价</span></div></article>
+        <article class="card reveal" style="--d:90ms"><div class="card-top"><span class="idx">MODULE 04</span><span class="mark">⇄</span></div><h3>多平台上架</h3><div class="slogan">一次结构化映射，三类渠道一致性分发</div><p>通过 <b>Amazon SP-API</b>、Shopify Admin API、WooCommerce、Walmart 与 TikTok Shop 接口实现<b>批量铺货</b>；内置类目映射、变体展开、字段校验、防重复与失败重试。三类渠道共用同一份商品主数据与<b>同一套映射规则</b>，操作日志与接口响应本地留痕。</p><div class="chan-row"><span class="chan"><b>亚马逊</b><i>SEARCH-DRIVEN</i></span><span class="chan"><b>独立站</b><i>OWNED CHANNEL</i></span><span class="chan"><b>TikTok Shop</b><i>DISCOVERY</i></span></div><p>三类渠道分别承接搜索需求、自有阵地与<b>内容种草</b>；内容渠道的流量波动由履约模块的补货预警承接，素材脚本按平台规范直接对接。</p><div class="tags"><span class="tag">SP-API</span><span class="tag">Shopify Admin API</span><span class="tag">TikTok Shop</span></div></article>
       </div>
     </div>
 
     <div class="phase">
       <div class="phase-head reveal"><span class="phase-no">PHASE 03</span><span class="phase-name">运营中 · 供应链、履约与反馈闭环</span><span class="phase-en">Operations Loop</span><span class="phase-desc">状态唯一，数据只搬运不解释</span></div>
       <div class="cards">
-        <article class="card reveal" style="--d:0ms"><div class="card-top"><span class="idx">MODULE 05</span><span class="mark">⇥</span></div><h3>供应链与进货物流</h3><div class="slogan">把"货怎么进来"和"货怎么出去"拆成两条链</div><p>面向上游供应商与进货环节：维护供应商档案、采购单与交期，核算头程运费、关税与报关材料，按 SKU 追踪从工厂到 FBA 仓、第三方海外仓的在途批次。与下游履约共用同一套库存主数据，到货预期自动进入补货模型，避免"只管发货、不管进货"造成的断货与压仓。</p><div class="tags"><span class="tag">供应商档案</span><span class="tag">头程与报关</span><span class="tag">在途批次</span></div></article>
-        <article class="card reveal" style="--d:90ms"><div class="card-top"><span class="idx">MODULE 06</span><span class="mark">▣</span></div><h3>履约与库存</h3><div class="slogan">库存状态在任何时刻都是唯一真相</div><p>对齐 FBA 仓、第三方海外仓与自发货渠道的多店铺库存，采用事务与锁机制防超卖；结合销量序列、季节因子、物流时效与促销节点动态计算补货量与安全库存。物流商接口负责运单创建、轨迹回传与费用核算，规则引擎按目的地与重量自动选渠道。</p><div class="tags"><span class="tag">多仓同步</span><span class="tag">补货预测</span><span class="tag">规则引擎</span></div></article>
+        <article class="card reveal" style="--d:0ms"><div class="card-top"><span class="idx">MODULE 05</span><span class="mark">⇥</span></div><h3>供应链与进货物流</h3><div class="slogan">把"货怎么进来"和"货怎么出去"拆成两条链</div><p>面向上游供应商与进货环节：维护<b>供应商档案</b>、采购单与交期，核算<b>头程运费</b>、关税与报关材料，按 SKU 追踪从工厂到 FBA 仓、第三方海外仓的<b>在途批次</b>。与下游履约共用<b>同一套库存主数据</b>，到货预期自动进入补货模型，避免"只管发货、不管进货"造成的断货与压仓。</p><div class="tags"><span class="tag">供应商档案</span><span class="tag">头程与报关</span><span class="tag">在途批次</span></div></article>
+        <article class="card reveal" style="--d:90ms"><div class="card-top"><span class="idx">MODULE 06</span><span class="mark">▣</span></div><h3>履约与库存</h3><div class="slogan">库存状态在任何时刻都是唯一真相</div><p>对齐 FBA 仓、第三方海外仓与自发货渠道的<b>多店铺库存</b>，采用事务与锁机制<b>防超卖</b>；结合销量序列、季节因子、物流时效与促销节点动态计算<b>补货量与安全库存</b>。物流商接口负责运单创建、轨迹回传与费用核算，<b>规则引擎</b>按目的地与重量自动选渠道。</p><div class="tags"><span class="tag">多仓同步</span><span class="tag">补货预测</span><span class="tag">规则引擎</span></div></article>
       </div>
       <div class="cards" style="margin-top:18px">
-        <article class="card reveal" style="--d:0ms"><div class="card-top"><span class="idx">MODULE 07</span><span class="mark">◎</span></div><h3>AI 客服与工单</h3><div class="slogan">知识留在本地，响应不止 7×24</div><p>把产品文档、FAQ 与历史工单建立本地检索索引，多语种应答基于检索结果生成；退换货、物流查询与纠纷按规则自动分流，高频问题反哺选品与 listing 优化。对话日志与工单记录全程落在客户数据层，不作为第三方客服 SaaS 的托管数据。</p><div class="tags"><span class="tag">本地知识库</span><span class="tag">检索增强</span><span class="tag">工单分流</span></div></article>
-        <article class="card reveal" style="--d:90ms"><div class="card-top"><span class="idx">MODULE 08</span><span class="mark">⇣</span></div><h3>数据归集层</h3><div class="slogan">只搬运数据，不解释数据</div><p>以定时 ETL 管道抽取各平台订单、广告、退货、流量与费用数据，完成去重、单位归一、时区对齐后写入本地数仓，作为经营分析与税务计算的唯一数据源。本层不承载指标口径与业务判断，保证上游数据可复核、下游结论可追溯。</p><div class="tags"><span class="tag">ETL</span><span class="tag">本地数仓</span><span class="tag">Schema 归一</span></div></article>
+        <article class="card reveal" style="--d:0ms"><div class="card-top"><span class="idx">MODULE 07</span><span class="mark">◎</span></div><h3>AI 客服与工单</h3><div class="slogan">知识留在本地，响应不止 7×24</div><p>把产品文档、FAQ 与历史工单建立<b>本地检索索引</b>，<b>多语种应答</b>基于检索结果生成；退换货、物流查询与纠纷按规则<b>自动分流</b>，高频问题反哺选品与 listing 优化。对话日志与工单记录全程落在<b>客户数据层</b>，不作为第三方客服 SaaS 的托管数据。</p><div class="tags"><span class="tag">本地知识库</span><span class="tag">检索增强</span><span class="tag">工单分流</span></div></article>
+        <article class="card reveal" style="--d:90ms"><div class="card-top"><span class="idx">MODULE 08</span><span class="mark">⇣</span></div><h3>数据归集层</h3><div class="slogan">只搬运数据，不解释数据</div><p>以<b>定时 ETL 管道</b>抽取各平台订单、广告、退货、流量与费用数据，完成去重、单位归一、时区对齐后写入<b>本地数仓</b>，作为经营分析与税务计算的<b>唯一数据源</b>。本层<b>不承载指标口径与业务判断</b>，保证上游数据可复核、下游结论可追溯。</p><div class="tags"><span class="tag">ETL</span><span class="tag">本地数仓</span><span class="tag">Schema 归一</span></div></article>
       </div>
       <div class="cards" style="margin-top:18px">
-        <article class="card reveal" style="--d:0ms"><div class="card-top"><span class="idx">MODULE 09</span><span class="mark">⌁</span></div><h3>经营分析</h3><div class="slogan">从流水里还原利润的真实形状</div><p>在归集数据之上计算 SKU 净利、广告 ROI、退货归因、库存周转与现金流预测，支持按渠道、地区、时间窗下钻。分析结果回流至利润测算与补货模型形成闭环，所有指标在客户环境内计算与留存，不上传经营数据。</p><div class="tags"><span class="tag">OLAP</span><span class="tag">归因模型</span><span class="tag">现金流预测</span></div></article>
-        <article class="card reveal" style="--d:90ms"><div class="card-top"><span class="idx">MODULE 10</span><span class="mark">◉</span></div><h3>客户资产与复购分析</h3><div class="slogan">把一次性成交，变成可度量的客户资产</div><p>区分两类数据源：平台侧仅提供可观测的复购行为信号（回头客占比、重复购买商品销量、买家画像与购物篮），独立站侧则承接邮箱、订单史与浏览行为等第一方客户数据。两类数据统一落入本地数据层，在其上完成 RFM 分层、复购率与留存率、同期群分析、客户终身价值与首购到二购间隔测算，输出客群分层与流失预警，回喂媒体矩阵的受众定向。定位为分析与分层，不替代触达动作及相应的同意管理。</p><div class="tags"><span class="tag">RFM 分层</span><span class="tag">同期群分析</span><span class="tag">LTV 与流失预警</span></div></article>
+        <article class="card reveal" style="--d:0ms"><div class="card-top"><span class="idx">MODULE 09</span><span class="mark">⌁</span></div><h3>经营分析</h3><div class="slogan">从流水里还原利润的真实形状</div><p>在归集数据之上计算 <b>SKU 净利</b>、<b>广告 ROI</b>、退货归因、库存周转与<b>现金流预测</b>，支持按渠道、地区、时间窗下钻。分析结果回流至利润测算与补货模型形成闭环，所有指标在客户环境内计算与留存，<b>不上传经营数据</b>。</p><div class="tags"><span class="tag">OLAP</span><span class="tag">归因模型</span><span class="tag">现金流预测</span></div></article>
+        <article class="card reveal" style="--d:90ms"><div class="card-top"><span class="idx">MODULE 10</span><span class="mark">◉</span></div><h3>客户资产与复购分析</h3><div class="slogan">把一次性成交，变成可度量的客户资产</div><p>区分两类数据源：平台侧仅提供可观测的复购行为信号（回头客占比、重复购买商品销量、买家画像与购物篮），独立站侧则承接邮箱、订单史与浏览行为等<b>第一方客户数据</b>。两类数据统一落入本地数据层，在其上完成 <b>RFM 分层</b>、复购率与留存率、<b>同期群分析</b>、客户终身价值与首购到二购间隔测算，输出客群分层与<b>流失预警</b>，回喂媒体矩阵的受众定向。定位为分析与分层，不替代触达动作及相应的同意管理。</p><div class="tags"><span class="tag">RFM 分层</span><span class="tag">同期群分析</span><span class="tag">LTV 与流失预警</span></div></article>
       </div>
     </div>
 
     <div class="phase">
       <div class="phase-head reveal"><span class="phase-no">PHASE 04</span><span class="phase-name">合规底座 · 目的国规则与主体税制</span><span class="phase-en">Compliance Substrate</span><span class="phase-desc">目的国税制各自独立，境内主体退税单独成链</span></div>
       <div class="cards">
-        <article class="card reveal" style="--d:0ms"><div class="card-top"><span class="idx">MODULE 11</span><span class="mark">⊞</span></div><h3>美国税务合规</h3><div class="slogan">从仓库位置到申报草稿，一条证据链</div><p class="mkt-p"><span class="mkt">US SALES TAX / 美国市场</span>Nexus 判定仅适用于美国市场：监测物理 Nexus（FBA 仓、海外仓、远程人员所在州）与经济 Nexus（各州销售额 / 订单数阈值，多渠道合并计算，含平台代扣与独立站自售的区分），在阈值临近时生成外州登记材料清单与预警。</p><p>按收货地址匹配州、郡、市三级税率，处理免税证书，输出各州申报表草稿与 Audit Trail。各州阈值、税号状态与申报周期按版本维护，判定过程可回溯至触发它的原始订单或仓储记录。</p><p class="mkt-note">定位为税务数据准备与申报辅助，不替代法定签署与提交动作；本市场的阈值进度与告警统一纳入合规健康度面板。</p><div class="tags"><span class="tag">Nexus 引擎</span><span class="tag">三级税率</span><span class="tag">免税证书</span><span class="tag">Audit Trail</span></div></article>
-        <article class="card reveal" style="--d:90ms"><div class="card-top"><span class="idx">MODULE 11+</span><span class="mark">✓</span></div><h3>欧盟税务合规</h3><div class="slogan">按目的国拆分口径，凭证与规则一一对齐</div><p class="mkt-p"><span class="mkt">EU VAT &amp; EPR / 欧盟市场</span>面向欧盟市场单独承接 VAT / IOSS / OSS 申报口径、EPR 生产者责任延伸、CE 技术文件与 EORI 编号的规则维护；按目的国拆分税率与申报周期。与美国市场的规则库相互独立、可分别启用，避免用一套税额逻辑硬套不同法域。</p><p>申报辅助材料与本地数仓中的订单、退货原始凭证逐条对齐，VAT 税号与登记状态、认证有效期按版本维护；税率匹配与报表生成过程可下钻至原始凭证，并留存完整 Audit Trail。</p><p class="mkt-note">定位同样为税务数据准备与申报辅助；本市场的税号状态与待补材料统一纳入合规健康度面板。</p><div class="tags"><span class="tag">VAT / EPR</span><span class="tag">IOSS / OSS</span><span class="tag">EORI</span><span class="tag">Audit Trail</span></div></article>
+        <article class="card reveal" style="--d:0ms"><div class="card-top"><span class="idx">MODULE 11</span><span class="mark">⊞</span></div><h3>美国税务合规</h3><div class="slogan">从仓库位置到申报草稿，一条证据链</div><p class="mkt-p"><span class="mkt">US SALES TAX / 美国市场</span>Nexus 判定仅适用于美国市场：监测<b>物理 Nexus</b>（FBA 仓、海外仓、远程人员所在州）与<b>经济 Nexus</b>（各州销售额 / 订单数阈值，多渠道合并计算，含平台代扣与独立站自售的区分），在阈值临近时生成外州登记材料清单与预警。</p><p>按收货地址匹配州、郡、市<b>三级税率</b>，处理免税证书，输出各州申报表草稿与 <b>Audit Trail</b>。各州阈值、税号状态与申报周期按版本维护，判定过程可回溯至触发它的原始订单或仓储记录。</p><p class="mkt-note">定位为税务数据准备与申报辅助，不替代法定签署与提交动作；本市场的阈值进度与告警统一纳入合规健康度面板。</p><div class="tags"><span class="tag">Nexus 引擎</span><span class="tag">三级税率</span><span class="tag">免税证书</span><span class="tag">Audit Trail</span></div></article>
+        <article class="card reveal" style="--d:90ms"><div class="card-top"><span class="idx">MODULE 11+</span><span class="mark">✓</span></div><h3>欧盟税务合规</h3><div class="slogan">按目的国拆分口径，凭证与规则一一对齐</div><p class="mkt-p"><span class="mkt">EU VAT &amp; EPR / 欧盟市场</span>面向欧盟市场单独承接 <b>VAT / IOSS / OSS</b> 申报口径、<b>EPR 生产者责任延伸</b>、CE 技术文件与 EORI 编号的规则维护；按目的国拆分税率与申报周期。与美国市场的<b>规则库相互独立</b>、可分别启用，避免用一套税额逻辑硬套不同法域。</p><p>申报辅助材料与本地数仓中的订单、退货原始凭证逐条对齐，VAT 税号与登记状态、认证有效期按版本维护；税率匹配与报表生成过程可下钻至原始凭证，并留存完整 <b>Audit Trail</b>。</p><p class="mkt-note">定位同样为税务数据准备与申报辅助；本市场的税号状态与待补材料统一纳入合规健康度面板。</p><div class="tags"><span class="tag">VAT / EPR</span><span class="tag">IOSS / OSS</span><span class="tag">EORI</span><span class="tag">Audit Trail</span></div></article>
       </div>
       <div class="panel-bar reveal">
         <div class="pb-head">
@@ -533,8 +534,8 @@ header:not(.scrolled) .nav-cta:hover{background:rgba(217,196,155,.1)!important;c
     <div class="phase" style="margin-bottom:0">
       <div class="phase-head reveal"><span class="phase-no">PHASE 05</span><span class="phase-name">增长 · 海外媒体矩阵</span><span class="phase-en">Growth Engine</span><span class="phase-desc">一套素材逻辑，适配多种内容语法</span></div>
       <div class="cards">
-        <article class="card reveal" style="--d:0ms"><div class="card-top"><span class="idx">MODULE 12</span><span class="mark">✦</span></div><h3>海外媒体矩阵</h3><div class="slogan">本地素材母版，多平台语法各自适配</div><p>面向 Instagram、YouTube、Facebook 与 TikTok 的内容规范，批量生成图文、短视频脚本、封面变体与受众定向建议；按平台长宽比、时长、文案长度与标签体系自动改写同一份素材母版，避免"一套图投所有渠道"的错配。素材母版与变体版本存于客户本地资产库。</p><p>账号矩阵按品牌主页、垂类子账号与达人号三层规划：分别定义主页信息结构、人设语气、内容分工与发布节奏，再从同一份母版派生各号内容，避免多号同质化与流量互稀释。达人号的选题方向、人设设定与成长阶段纳入统一内容台账，孵化过程可回溯。</p><div class="tags"><span class="tag">Instagram</span><span class="tag">YouTube</span><span class="tag">TikTok</span><span class="tag">达人号孵化</span></div></article>
-        <article class="card reveal" style="--d:90ms"><div class="card-top"><span class="idx">MODULE 12+</span><span class="mark">↗</span></div><h3>A/B 测试与素材迭代</h3><div class="slogan">让每一次投放都留下可复用的结论</div><p>对文案变体、视觉元素与受众组合做分组实验，测试结果与经营分析的广告 ROI 对齐后回写素材模板库，形成"生成 → 投放 → 归集 → 优化"的闭环。测试数据、受众策略与胜出版本均留存客户数据层，不外传业务逻辑。账号层级的表现同样纳入分组口径，结论按主页、子账号与达人号分别回写模板库，让矩阵扩张有据可依。各层沿用同一套实验口径但独立统计，避免数据互相污染；发布节奏、粉丝增长与互动结构随测试批次归档，供下一轮账号规划直接调用。</p><div class="tags"><span class="tag">A/B 框架</span><span class="tag">模板库</span><span class="tag">ROI 对齐</span></div></article>
+        <article class="card reveal" style="--d:0ms"><div class="card-top"><span class="idx">MODULE 12</span><span class="mark">✦</span></div><h3>海外媒体矩阵</h3><div class="slogan">本地素材母版，多平台语法各自适配</div><p>面向 Instagram、YouTube、Facebook 与 TikTok 的<b>内容规范</b>，批量生成图文、短视频脚本、封面变体与受众定向建议；按平台长宽比、时长、文案长度与标签体系自动改写同一份<b>素材母版</b>，避免"一套图投所有渠道"的错配。素材母版与变体版本存于客户本地资产库。</p><p><b>账号矩阵</b>按品牌主页、垂类子账号与达人号三层规划：分别定义主页信息结构、人设语气、内容分工与发布节奏，再从同一份母版派生各号内容，避免多号同质化与流量互稀释。达人号的选题方向、人设设定与成长阶段纳入<b>统一内容台账</b>，孵化过程可回溯。</p><div class="tags"><span class="tag">Instagram</span><span class="tag">YouTube</span><span class="tag">TikTok</span><span class="tag">达人号孵化</span></div></article>
+        <article class="card reveal" style="--d:90ms"><div class="card-top"><span class="idx">MODULE 12+</span><span class="mark">↗</span></div><h3>A/B 测试与素材迭代</h3><div class="slogan">让每一次投放都留下可复用的结论</div><p>对文案变体、视觉元素与受众组合做<b>分组实验</b>，测试结果与经营分析的<b>广告 ROI</b> 对齐后回写素材<b>模板库</b>，形成"生成 → 投放 → 归集 → 优化"的闭环。测试数据、受众策略与胜出版本均留存客户数据层，不外传业务逻辑。账号层级的表现同样纳入分组口径，结论按主页、子账号与达人号分别回写模板库，让矩阵扩张有据可依。各层沿用同一套实验口径但<b>独立统计</b>，避免数据互相污染；发布节奏、粉丝增长与互动结构随测试批次归档，供下一轮账号规划直接调用。</p><div class="tags"><span class="tag">A/B 框架</span><span class="tag">模板库</span><span class="tag">ROI 对齐</span></div></article>
       </div>
     </div>
   </div>
@@ -545,7 +546,7 @@ header:not(.scrolled) .nav-cta:hover{background:rgba(217,196,155,.1)!important;c
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Capability / 效率与赋能</span>
-      <h2 class="sec">不只是把系统装好，<span class="gold">而是让它真的跑起来</span></h2>
+      <h2 class="sec">不只是把系统装好 · <span class="gold">而是让它真的跑起来</span></h2>
       <p class="sec-sub">AI 不是流程旁边的一个按钮，服务也不止于代码交付。<br>效率提升与能力移交，是这套方案的两个基本面。</p>
     </div>
 
@@ -570,7 +571,7 @@ header:not(.scrolled) .nav-cta:hover{background:rgba(217,196,155,.1)!important;c
     <div class="pillar reveal">
       <div class="p-left">
         <div class="code">PILLAR 02 / BUILD &amp; ENABLE</div>
-        <h3>开发，更教会使用</h3>
+        <h3>开发 · 更教会使用</h3>
         <div class="slogan">交付不是终点，能独立运转才是</div>
         <div class="p-mark"></div>
       </div>
@@ -616,7 +617,7 @@ header:not(.scrolled) .nav-cta:hover{background:rgba(217,196,155,.1)!important;c
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Incubation / 线下落地</span>
-      <h2 class="sec">技术方案之外，<span class="gold">还有一处可以落地的地方</span></h2>
+      <h2 class="sec">技术方案之外 · <span class="gold">还有一处可以落地的地方</span></h2>
       <p class="sec-sub">线上是一套数据本地化的业务系统，线下是承接创业者的实体场景。<br>两者共享同一条从选品、内容、渠道到合规的方法论。</p>
     </div>
     <div class="cw-box reveal">
@@ -670,9 +671,9 @@ header:not(.scrolled) .nav-cta:hover{background:rgba(217,196,155,.1)!important;c
             <label for="f-topic">咨询事项 <i>*</i></label>
             <select id="f-topic" name="topic" required>
               <option value="" selected disabled>请选择咨询方向</option>
-              <option value="产品咨询与方案评估">跨境业务方案咨询</option>
+              <option value="跨境业务方案咨询">跨境业务方案咨询</option>
               <option value="系统开发与定制交付">系统开发与定制交付</option>
-              <option value="AI 设计与应用落地">AI设计与应用落地</option>
+              <option value="AI 设计与应用落地">AI 设计与应用落地</option>
               <option value="线下孵化与联合办公">线下孵化与联合办公</option>
               <option value="渠道与资源合作">渠道与资源合作</option>
               <option value="供应商 / 服务商合作洽谈">供应商 / 服务商合作洽谈</option>
