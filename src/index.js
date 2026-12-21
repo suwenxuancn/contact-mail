@@ -1,6 +1,5 @@
 export default {
   async fetch(request, context, env) {
-    // 兼容不同版本：运行时对象可能在第 2 或第 3 个参数
     const E = (env && (env.Assets || env.RESEND_API_KEY))
       ? env
       : (context && (context.Assets || context.RESEND_API_KEY) ? context : {});
@@ -11,8 +10,20 @@ export default {
       'Access-Control-Allow-Headers': 'Content-Type',
     };
 
-    // 非留言接口一律交给静态资源（首页 index.html、CSS、图片等）
     const url = new URL(request.url);
+
+    // ACME HTTP-01 验证：挑战路径回源到自有服务器 nginx 的 webroot
+    if (url.pathname.startsWith('/.well-known/acme-challenge/')) {
+      try {
+        return await fetch(`http://47.111.123.32${url.pathname}`, {
+          headers: { Host: 'api.citshf.com' },
+        });
+      } catch (err) {
+        return new Response(String(err), { status: 502 });
+      }
+    }
+
+    // 非留言接口一律交给静态资源（首页 index.html 等）
     if (url.pathname !== '/api/contact') {
       if (E.Assets && typeof E.Assets.fetch === 'function') {
         return E.Assets.fetch(request);
