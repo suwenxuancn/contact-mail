@@ -15,7 +15,7 @@ export default {
     // ACME HTTP-01 验证：挑战路径回源到自有服务器 nginx 的 webroot
     if (url.pathname.startsWith('/.well-known/acme-challenge/')) {
       try {
-        return await fetch(`http://47.111.123.32${url.pathname}`, {
+        return await fetch(`http://api.citshf.com${url.pathname}`, {
           headers: { Host: 'api.citshf.com' },
         });
       } catch (err) {
