@@ -233,6 +233,7 @@ footer{border-top:1px solid var(--line);background:var(--paper2);padding:84px 0 
 .foot-bottom{border-top:1px solid var(--line);padding-top:26px;text-align:center;font-family:var(--mono);font-size:13.5px;color:var(--dim);letter-spacing:.06em}
 .foot-beian{margin-top:12px;text-align:center;font-family:var(--mono);font-size:13px;color:var(--dim);letter-spacing:.04em}
 .foot-beian a{color:var(--muted);transition:color .3s}
+.foot-beian a.gongan img{vertical-align:middle;margin-right:5px;margin-top:-2px;display:inline-block}
 .foot-beian a:hover{color:var(--metal)}
 
 /* ===== 需求咨询表单 ===== */
@@ -255,7 +256,6 @@ footer{border-top:1px solid var(--line);background:var(--paper2);padding:84px 0 
 .inq-form input::placeholder,.inq-form textarea::placeholder{color:var(--dim);font-size:13.5px}
 .inq-form input:focus,.inq-form select:focus,.inq-form textarea:focus{border-color:var(--metal);box-shadow:0 0 0 3px rgba(169,134,79,.1)}
 .inq-form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--metal) 50%),linear-gradient(135deg,var(--metal) 50%,transparent 50%);background-position:calc(100% - 19px) 21px,calc(100% - 14px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:38px}
-.f-hint{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.02em}
 .f-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:4px}
 .form-status{font-size:13.5px;color:var(--muted);min-height:1.4em}
 .form-status.ok{color:var(--metal)}
@@ -683,14 +683,13 @@ header:not(.scrolled) .nav-cta:hover{background:rgba(217,196,155,.1)!important;c
         <div class="f-row">
           <div class="f-col">
             <label for="f-phone">手机</label>
-            <input id="f-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="便于电话沟通">
+            <input id="f-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="（请填写手机或邮箱，以便我们给您答复。）">
           </div>
           <div class="f-col">
             <label for="f-email">邮箱</label>
-            <input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="便于书面回复">
+            <input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="（请填写手机或邮箱，以便我们给您答复。）">
           </div>
         </div>
-        <div class="f-hint">* 手机与邮箱请至少填写一项</div>
         <div class="f-col">
           <label for="f-message">正文 <i>*</i></label>
           <textarea id="f-message" name="message" required maxlength="2000" placeholder="简单描述业务现状、当前卡点与希望解决的问题"></textarea>
@@ -717,7 +716,7 @@ header:not(.scrolled) .nav-cta:hover{background:rgba(217,196,155,.1)!important;c
       </div>
     </div>
     <div class="foot-bottom"><span>© 2027 南京成鸣誉泽信息科技有限公司 · 保留所有权利</span></div>
-    <div class="foot-beian"><a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">苏ICP备2021025207号-1</a>　<a href="https://beian.mps.gov.cn/#/query/webSearch?code=32011502012270" rel="noreferrer" target="_blank">苏公网安备32011502012270号</a></div>
+    <div class="foot-beian"><a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">苏ICP备2021025207号-1</a>　<a class="gongan" href="https://beian.mps.gov.cn/#/query/webSearch?code=32011502012270" rel="noreferrer" target="_blank"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAoCAYAAACWwljjAAAFQklEQVRYw+3Wa1BUdRjH8SOpMeg4WhZGpDIxiaaTeUFgWrxE4AVRQJGlRRAVIV1JkbgMgQLi5AVBQSVLSp0xlEAUKBEEFZCrCstll8UV2AV2YbmoGCrYv31+R95UL5pmmtamZ+bz6rz5nvOc/5zDcX9jGLs/iTxuyvIlWYkRFeTHA2HVRFtzfhthTG5KuH96/vUgNlC4mMgyw1NJit/aAXLKazYje9xtIMZ/OZz50gW+9hcNkvoLEemEPbnrSP47QYwxQ5Ifv54RqzcXwFFvSyjaOhfavN8F7Y5ZcC/HH9JOB4LNa9Zw5YA76OZV8vIGMdZtSp7cDrtOnOavYiQhTAiPwi1AMtIQaqyngsxpBtw2GAGDKfaQmpUAa6xc4Vfp4UtEdzAMycsT9JQ1Tyctl/2eEkuTlYysF/rCUNxMqDEzgTqzSXBnpgnIHCzgjvEEuD52DLBr3rA1MAaWmNtB582wdtIljZ9G9D+IPU6aTxIPBjHCcXvg3CEh9K2fDLWvjIH6D6fwTIyheuwEqLUyhzLOALq8pkN+bgRw3HY4FBsMzxojZxP9DequLjAlQwVrbpIjhyIY4UYGQ/buhdBqPxlk3Gion2IMDQIz3kJe/ZS34I7uHkmD7VSQVgYDNyIAwsNCgfXGXoOBPjP9DKrOCAogA2etGTmTHAMcFwFZye7wS5QlVHGjoEw4A2qPCUBZ6AzNcQ5Q/YYRdO+YB1U3dsDwypLio4FJ3ECryIzWz6Cm3NgTRHN8HiPF6eHAGSbAdh8feFZkB7krzaHE9h2o85sDsiAbkIsXQMN+e2CtGyF0kzdwXCgU5++D/ouLQFV4OEU/g2Q/iNuIPNaKkQflAWBqexxGjhLDVUcL6IwSQN3SGVChe6FJg9dckCx6D1QBliDZLIAxo7eA8eyv4KE0BJqTrHkZvnL9DJKn+Twmt0NsGGHZy2Dn3kQYfsQ53Hh4/r4RNGz8AIpdzKEuaAF0RC2E57MmQgE3ATjuM/CPiANW7AqSfQJQ5vk362eQKmd3JrmXsoSRocpNIMnbB9zbceDIWUPmuHFQNMkISqa9DpUvNK6YDpW2s8DfwBK48WFQnhMCgzUBoLy0BrRVe5P0NWjPLdKUsJiR1tR1wGp8IeZwMgx/SrgRvjxuAziNcwLvyathLOcJHLflhRDYGRYFrNET2rJ5yvPLoas0tOj/oL8UpC4JHyTSU+6MNCS4gvKoAB5WiKG+MAQSg0WwLXQ/ZJ3xhao0FxB5hYCbUwAEfhEF3Td8QP2dAOQnPwFlxgrolUVq9TPoaX+ZB2nLc2Gk6awj1MU78HZZwJMid2Byb550JQwVO0NfxlJgdz14vWKeRAiK6DlQF28PLZdcoLNcBIO92bb6GTQ8Q/13RURT6tlH2gvXMlITLYD6uI+gp2ozdF0VQXumM6ivCqGvahM8kPiDItkeGo8tB025GFQ3xFrSr06zI3/4yde7oN7m0sWk5eKWDqK5JWJQvAHac9ygq3Adr9gTNNc3QG85rzPfHe5/7wDtPwuhp/Zz6CjyhaZzwi6ivfetHdH/oP77+3PJQOsuRnqkQdCa4wWqyx6gyecpL64GTaEX7ycXUJz4GJp1B4O0X/Hg0Xp1tFV+8Ei1k6c5coHofxBrrzQinbKYo0SVJ+wn6iurGHlY5gY911aDJnMFaHXXiDp9GQyvtKfUA9QFTtBZ7gPdit0tpFd9OpwwFmlA9D/o9yNLDpxIKmI8PMnNSNtviCLVpYTITzrXEGWaq4qos0WgOPdpCenIF+eRrurjB4k0PXopYZG6gMg/D/gNBUxhAbSAmKMAAAAASUVORK5CYII=" alt="" width="18">苏公网安备32011502012270号</a></div>
   </div>
 </footer>
 
@@ -746,8 +745,8 @@ document.getElementById('toTop').addEventListener('click',()=>window.scrollTo({t
 /*
   CONTACT_FIELDS —— 提交给阿里云 ESA 边缘函数的 JSON 字段契约
     name         String  称呼，必填
-    phone        String  手机（与 email 至少填一项）
-    email        String  邮箱（与 phone 至少填一项）
+    phone        String  手机，选填
+    email        String  邮箱，选填
     topic        String  咨询事项，下拉选项值
     message      String  正文，必填
     source       String  固定 'official-site'
@@ -757,7 +756,7 @@ document.getElementById('toTop').addEventListener('click',()=>window.scrollTo({t
   边缘函数侧：await request.json() 取上述字段，拼好邮件标题与正文后调用邮件服务投递；
   返回 2xx 视为成功，前端据此显示提交状态。邮件投递逻辑由后期配置，本文件不实现。
 */
-const FORM_ENDPOINT=''; // ← 后期填 ESA 边缘函数路由，例如 '/api/contact'
+const FORM_ENDPOINT='/api/contact';
 const cf=document.getElementById('contactForm');
 const cStatus=document.getElementById('formStatus');
 const cBtn=document.getElementById('submitBtn');
@@ -777,7 +776,6 @@ cf.addEventListener('submit',async(e)=>{
   const message=(f.get('message')||'').trim();
 
   if(!name){setCStatus('请填写您的称呼','err');document.getElementById('f-name').focus();return}
-  if(!phone&&!email){setCStatus('请至少留下手机或邮箱中的一项','err');document.getElementById('f-email').focus();return}
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setCStatus('邮箱格式看起来不太对','err');document.getElementById('f-email').focus();return}
   if(!topic){setCStatus('请选择咨询事项','err');document.getElementById('f-topic').focus();return}
   if(!message){setCStatus('请填写正文','err');document.getElementById('f-message').focus();return}
@@ -788,14 +786,6 @@ cf.addEventListener('submit',async(e)=>{
     page:location.href,
     submitted_at:new Date().toISOString()
   };
-
-  // 演示模式：未配置边缘函数时不发起网络请求，仅在控制台输出字段契约
-  if(!FORM_ENDPOINT){
-    console.info('[contact] demo payload',payload);
-    setCStatus('已收到（演示模式，尚未连接边缘函数）','ok');
-    cf.reset();
-    return;
-  }
 
   cBtn.disabled=true;
   const original=cBtn.innerHTML;
